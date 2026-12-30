@@ -31,6 +31,14 @@ describe("filtre", () => {
     ["trop ancienne", { employmentType: "Part Time", publishedAt: new Date("2026-11-01") }, null],
   ])("%s", (_, o, expected) => expect(section(o)).toBe(expected));
 
+  it.each([
+    "Desarrolladora Web", "Programador Web", "Programadora Web", "Programador/a Web",
+    "Ingeniero de Software", "Ingeniera de Software", "Ingeniero/a de Software", "Ingeniero(a) de Software",
+    "Web Developers", "Software Engineers",
+  ])("accepte le titre « %s »", (title) => expect(section({ title, employmentType: "Part Time" })).toBe("part-time"));
+  it.each(["Ingeniero Civil", "Sales Engineers"])("refuse le titre « %s »", (title) =>
+    expect(section({ title, employmentType: "Part Time" })).toBe(null));
+
   it("signale un lieu inconnu", () =>
     expect(evaluate(job({ employmentType: "Part Time", location: "" }), now)?.locationUnclear).toBe(true));
   it("classe Shopify et logistique devant", () =>
