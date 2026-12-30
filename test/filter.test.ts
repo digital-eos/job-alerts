@@ -48,7 +48,7 @@ describe("filtre", () => {
     "Ingeniero de Software", "Ingeniera de Software", "Ingeniero/a de Software", "Ingeniero(a) de Software",
     "Web Developers", "Software Engineers",
   ])("accepte le titre « %s »", (title) => expect(section({ title, employmentType: "Part Time" })).toBe("part-time"));
-  it.each(["Ingeniero Civil", "Sales Engineers"])("refuse le titre « %s »", (title) =>
+  it.each(["Ingeniero Civil", "Sales Engineers", "Customer Success Engineer - AI SaaS"])("refuse le titre « %s »", (title) =>
     expect(section({ title, employmentType: "Part Time" })).toBe(null));
 
   it("signale un lieu inconnu", () =>

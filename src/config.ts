@@ -9,7 +9,7 @@ export const config = {
 
   /** Le titre doit désigner un poste de développement. */
   roleInTitle: /\b(developers?|engineers?|programmer|desarrolladora?|programadora?|ingenier[oa](?:\/a|\(a\))?\s+de\s+software|desenvolvedor|d[ée]veloppeur|full[\s-]?stack|front[\s-]?end|back[\s-]?end|shopify|next\.?js|node\.?js|react)\b/i,
-  excludedTitle: /\b(sales|civil|mechanical|electrical|hardware|network|support|recruiter|evaluator)\b/i,
+  excludedTitle: /\b(sales|civil|mechanical|electrical|hardware|network|support|recruiter|evaluator|customer success)\b/i,
   /** Au moins une de ces technologies, n'importe où dans l'offre. */
   stack: /\b(full[\s-]?stack|next\.?js|typescript|node(\.?js)?|react|shopify)\b/i,
   /** Écarte l'offre dès qu'une de ces technologies est citée, même dans la description. « JavaScript » n'est pas « Java ». */
