@@ -23,6 +23,15 @@ export function escapeHtml(s: string): string {
     .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
 
+const ENGLISH = /(?<!\p{L})(the|and|of|with|you|your|our|we|for|is|are|will|this|to|developer|engineer)(?!\p{L})/giu;
+/** Mots courants en espagnol, portugais, français et allemand. */
+const OTHER = /(?<!\p{L})(de|la|el|los|las|del|que|en|con|para|una?|y|e|o|os|do|da|dos|das|com|uma?|n[ãa]o|voc[êe]|le|les|des|et|du|pour|avec|vous|nous|und|der|das|mit|wir|f[üu]r|desarrollador[ae]?s?|programador[ae]?s?|ingenier[oa]s?|desenvolvedor[ae]?s?|d[ée]veloppeu(?:r|se)s?|entwickler(?:in)?)(?!\p{L})/giu;
+
+/** Compare les mots courants. En cas de doute, anglais. */
+export function isEnglish(text: string): boolean {
+  return (text.match(ENGLISH)?.length ?? 0) >= (text.match(OTHER)?.length ?? 0);
+}
+
 export function slug(s: string): string {
   return s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase()
     .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
