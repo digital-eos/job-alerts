@@ -12,6 +12,8 @@ export const config = {
   excludedTitle: /\b(sales|civil|mechanical|electrical|hardware|network|support|recruiter|evaluator)\b/i,
   /** Au moins une de ces technologies, n'importe où dans l'offre. */
   stack: /\b(full[\s-]?stack|next\.?js|typescript|node(\.?js)?|react|shopify)\b/i,
+  /** Écarte l'offre dès qu'une de ces technologies est citée, même dans la description. « JavaScript » n'est pas « Java ». */
+  excludedTech: /\b(word\s?press|java(?!\s?script))\b/i,
 
   homeRegion: /\b(argentina|latam|latin america|south america|americas)\b/i,
   worldwide: /\b(worldwide|anywhere|global(ly)?)\b/i,

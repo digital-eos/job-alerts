@@ -1,7 +1,7 @@
 # job-alerts
 
 Chaque matin vers 8 h (Argentine), lit plusieurs sites d'emploi, garde les offres de développement
-à temps partiel ou en contrat ouvertes à l'Argentine, et envoie les nouvelles par email.
+à temps partiel ou en contrat (hors temps plein, WordPress et Java) ouvertes à l'Argentine, et envoie les nouvelles par email.
 Un email part s'il y a du nouveau, si une source tombe en panne, et le lundi pour le bilan.
 
 ## Mise en ligne
@@ -55,7 +55,7 @@ Pour couper une source sans toucher au code : `DISABLED_SOURCES=remoteok`.
 
 ## Régler les filtres
 
-Tout est dans `src/config.ts` : mots-clés, lieux, points, ancienneté maximale, nombre d'offres par email.
+Tout est dans `src/config.ts` : mots-clés, technologies exclues, lieux, points, ancienneté maximale, nombre d'offres par email.
 
 ## Conditions des sources
 
