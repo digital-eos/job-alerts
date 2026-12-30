@@ -2,6 +2,7 @@
 
 Chaque matin vers 8 h (Argentine), lit plusieurs sites d'emploi, garde les offres de développement
 à temps partiel ou en contrat (hors temps plein, WordPress et Java) ouvertes à l'Argentine, et envoie les nouvelles par email.
+L'email présente d'abord les offres en anglais, puis celles dans d'autres langues.
 Un email part s'il y a du nouveau, si une source tombe en panne, et le lundi pour le bilan.
 
 ## Mise en ligne
@@ -49,6 +50,7 @@ export const monapi = jsonSource<any>({
 
 2. L'ajouter à la liste dans `src/sources/index.ts`.
 
+Si l'API est paginée par `page=2`, ajouter `maxPages: 4`.
 Pour un flux RSS, utiliser `rssSource`. Pour un cas particulier, écrire un objet `JobSource` à la main.
 Filtres, doublons, délais, pannes et email s'appliquent automatiquement.
 Pour couper une source sans toucher au code : `DISABLED_SOURCES=remoteok`.

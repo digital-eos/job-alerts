@@ -37,6 +37,7 @@ describe("filtre", () => {
     ["lieu fermé", { employmentType: "Part Time", location: "Germany" }, null],
     ["LATAM malgré « US only »", { employmentType: "Part Time", location: "LATAM", description: "React. US only clients" }, "part-time"],
     ["« contact us only » n'est pas un lieu", { employmentType: "Part Time", description: "React. You can contact us only by email" }, "part-time"],
+    ["Sudamérica", { employmentType: "Freelance", location: "Centroamérica, Sudamérica" }, "contract"],
     ["commercial", { title: "Sales Engineer", employmentType: "Part Time" }, null],
     ["hors technologies", { title: "Ruby Developer", description: "Rails", employmentType: "Part Time" }, null],
     ["trop ancienne", { employmentType: "Part Time", publishedAt: new Date("2026-11-01") }, null],

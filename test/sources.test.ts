@@ -1,6 +1,8 @@
 import { afterEach, expect, it, vi } from "vitest";
+import { getonboard } from "../src/sources/getonboard.js";
 import { himalayas } from "../src/sources/himalayas.js";
 import { remoteok } from "../src/sources/remoteok.js";
+import { remotive } from "../src/sources/remotive.js";
 import { weworkremotely } from "../src/sources/weworkremotely.js";
 import { sources } from "../src/sources/index.js";
 import { get } from "../src/core/http.js";
@@ -20,6 +22,34 @@ it("lit Himalayas", async () => {
   expect((await himalayas.fetchJobs(ctx))[0]).toMatchObject({ id: "g", description: "React & Node", location: "Argentina, Brazil", publishedAt: new Date(1798500000000) });
   const url = new URL(String(vi.mocked(fetch).mock.calls[0]![0]));
   expect(url.searchParams.get("employment_type")).toBe("Part Time,Contractor");
+});
+it("lit les pages suivantes jusqu'à une page vide", async () => {
+  vi.stubGlobal("fetch", vi.fn(async (u: any) => {
+    const p = new URL(String(u)).searchParams, page = Number(p.get("page") ?? 1);
+    return Response.json({ jobs: page > 2 ? [] : [{ guid: `${p.get("q")}-${page}`, title: "Dev", applicationLink: "https://himalayas.app/x" }] });
+  }));
+  const jobs = await himalayas.fetchJobs(ctx);
+  const queries = new Set(jobs.map((j) => j.id.slice(0, -2))).size;
+  expect(jobs).toHaveLength(queries * 2);
+  expect(fetch).toHaveBeenCalledTimes(queries * 3);
+});
+it("lit Get on Board : pays, régions, et ignore le présentiel", async () => {
+  const named = (...n: string[]) => ({ data: n.map((name) => ({ attributes: { name } })) });
+  const item = (id: string, a: object) => ({ id, links: { public_url: `https://www.getonbrd.com/jobs/${id}` }, attributes: {
+    title: "Dev", remote: true, description: "<p>React</p>", published_at: 1798500000, company: { data: { attributes: { name: "A" } } },
+    modality: { data: { attributes: { name: "Freelance" } } }, tags: named("Node.js"), ...a } });
+  vi.stubGlobal("fetch", vi.fn(async (u: any) => Response.json({ data: new URL(String(u)).searchParams.has("page") ? [] : [
+    item("a", { remote_modality: "fully_remote" }),
+    item("b", { remote_modality: "remote_local", location_regions: named("Sudamérica"), location_tenants: named("Mexico") }),
+    item("c", { remote: false, remote_modality: "hybrid" }),
+  ] })));
+  const jobs = await getonboard.fetchJobs(ctx);
+  expect(jobs.map((j) => [j.id, j.location])).toEqual([["a", "Worldwide"], ["b", "Sudamérica, Mexico"]]);
+  expect(jobs[0]).toMatchObject({ company: "A", employmentType: "Freelance", tags: ["Node.js"], url: "https://www.getonbrd.com/jobs/a" });
+});
+it("lit Remotive", async () => {
+  reply(JSON.stringify({ jobs: [{ id: 5, title: "Dev", company_name: "A", url: "https://remotive.com/x", job_type: "part_time", candidate_required_location: "Worldwide", salary: "", tags: ["react"], description: "<p>x</p>", publication_date: "2026-12-17T08:53:56" }] }));
+  expect((await remotive.fetchJobs(ctx))[0]).toMatchObject({ id: "5", employmentType: "part time", location: "Worldwide", salary: undefined });
 });
 it("lit Remote OK et saute les mentions légales", async () => {
   reply(JSON.stringify([{ last_updated: 1, legal: "x" }, { id: "7", position: "Dev", company: "B", tags: ["react"], description: "<b>x</b>", location: "", salary_min: 0, salary_max: 0, url: "https://remoteok.com/7", date: "2026-12-28T00:00:00+00:00" }]));

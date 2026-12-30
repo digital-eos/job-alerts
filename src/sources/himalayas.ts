@@ -3,7 +3,7 @@ import { jsonSource, toDate } from "./helpers.js";
 
 // Doc : https://himalayas.app/docs/remote-jobs-api
 // Conditions : créditer Himalayas et utiliser applicationLink tel quel.
-const QUERIES = ["full stack", "typescript", "next.js", "node", "shopify"];
+const QUERIES = ["full stack", "typescript", "next.js", "node", "shopify", "react", "frontend", "ecommerce"];
 
 export const himalayas = jsonSource<any>({
   id: "himalayas",
@@ -11,6 +11,7 @@ export const himalayas = jsonSource<any>({
   urls: () => QUERIES.map((q) => "https://himalayas.app/jobs/api/search?" + new URLSearchParams({
     q, country: "AR", employment_type: "Part Time,Contractor", sort: "recent",
   })),
+  maxPages: 4, // 20 offres par page
   items: (body) => body.jobs,
   map: (j) => {
     const places: string[] = (j.locationRestrictions ?? []).map((p: any) => (typeof p === "string" ? p : p?.name ?? ""));

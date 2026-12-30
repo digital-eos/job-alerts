@@ -15,7 +15,7 @@ export const config = {
   /** Écarte l'offre dès qu'une de ces technologies est citée, même dans la description. « JavaScript » n'est pas « Java ». */
   excludedTech: /\b(word\s?press|java(?!\s?script))\b/i,
 
-  homeRegion: /\b(argentina|latam|latin america|south america|americas)\b/i,
+  homeRegion: /\b(argentina|latam|latin america|south america|sudam[ée]rica|latinoam[ée]rica|americas)\b/i,
   worldwide: /\b(worldwide|anywhere|global(ly)?)\b/i,
   /** Écarte l'offre, sauf si l'Argentine ou LATAM est citée comme lieu. Sensible à la casse : « US » n'est pas « us ». */
   restricted: /\b(US|USA|U\.S\.|UK|EU|[Uu]nited [Ss]tates|[Ee]urope|[Cc]anada)[\s-]+([Oo]nly|ONLY)\b|\b(US|U\.S\.) ([Cc]itizens?|[Cc]itizenship|[Pp]ersons?)\b|\b([Aa]uthorized|[Ee]ligible) to work in the (US|U\.S\.|[Uu]nited [Ss]tates|UK)|\b[Mm]ust (be (based|located)|reside|live) in the (US|U\.S\.|[Uu]nited [Ss]tates|UK|EU)/,

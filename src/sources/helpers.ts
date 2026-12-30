@@ -10,7 +10,15 @@ type Mapper<T> = (item: T) => Job | null;
 interface Options<T> extends Common {
   urls: (env: SourceContext["env"]) => string[];
   headers?: (env: SourceContext["env"]) => Record<string, string>;
+  /** Lit aussi les pages suivantes (`&page=2`…) de chaque URL, jusqu'à une page vide. */
+  maxPages?: number;
   map: Mapper<T>;
+}
+
+function withPage(url: string, page: number): string {
+  const u = new URL(url);
+  u.searchParams.set("page", String(page));
+  return u.href;
 }
 
 function build<T>(o: Options<T>, parse: (res: Response) => Promise<T[]>): JobSource {
@@ -22,9 +30,13 @@ function build<T>(o: Options<T>, parse: (res: Response) => Promise<T[]>): JobSou
       let failure: unknown, failures = 0;
       for (const url of urls) { // l'une après l'autre, pour ménager chaque site
         try {
-          for (const item of await parse(await get(url, { signal, headers: o.headers?.(env) }))) {
-            const job = o.map(item);
-            if (job) jobs.set(job.id, job);
+          for (let page = 1; page <= (o.maxPages ?? 1); page++) {
+            const items = await parse(await get(page > 1 ? withPage(url, page) : url, { signal, headers: o.headers?.(env) }));
+            if (!items.length) break;
+            for (const item of items) {
+              const job = o.map(item);
+              if (job) jobs.set(job.id, job);
+            }
           }
         } catch (e) {
           if (signal.aborted) throw e;
